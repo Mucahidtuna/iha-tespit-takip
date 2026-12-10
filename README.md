@@ -1,57 +1,31 @@
-\# İHA Görüntülerinde Gerçek Zamanlı Nesne Tespiti ve Takibi
-
-
+# İHA Görüntülerinde Gerçek Zamanlı Nesne Tespiti ve Takibi
 
 Sivil arama-kurtarma ve trafik izleme için İHA videolarındaki insan ve araçları
-
 tespit eden (YOLOv8s) ve takip eden (ByteTrack) bir sistem.
 
+**Danışman:** Dr. Öğr. Üyesi Ayşe KALE
+**Ekip:** Mücahid Rasül Tuna, Volkan Atayolu
+**Dönem:** 2026–2027 Güz (Tasarım Projesi)
 
+## Amaç
+- VisDrone veri setinde 10 sınıfın tespiti (YOLOv8s)
+- Tespit edilen nesnelerin çoklu takibi (ByteTrack)
+- Küçük nesnelerde takip başarısını artıran kendi yöntemimiz: **KN-ByteTrack**
 
-\*\*Danışman:\*\* Dr. Öğr. Üyesi Ayşe KALE
-
-\*\*Ekip:\*\* Mücahid Rasül Tuna, Volkan Atayolu
-
-\*\*Dönem:\*\* 2026–2027 Güz (Tasarım Projesi)
-
-
-
-\## Amaç
-
-\- VisDrone veri setinde 10 sınıfın tespiti (YOLOv8s)
-
-\- Tespit edilen nesnelerin çoklu takibi (ByteTrack)
-
-\- Küçük nesnelerde takip başarısını artıran kendi yöntemimiz: \*\*KN-ByteTrack\*\*
-
-
-
-\## Klasör Yapısı
-
+## Klasör Yapısı
 | Klasör | İçerik |
-
 |---|---|
-
 | `scripts/` | Eğitim, değerlendirme ve çalıştırma betikleri |
-
 | `trackers/` | KN-ByteTrack (kendi takip algoritmamız) |
-
+| `notebooks/` | Colab not defterleri (eğitim ve deneyler) |
 | `results/` | Deney sonuçları, grafikler ve tablolar |
 
-
-
-\## Yol Haritası (Güz)
-
-\- \[x] Depo ve proje yapısı
-
-\- \- [x] YOLOv8s modelinin VisDrone üzerinde eğitimi
-
-\- \[ ] Standart ByteTrack ile takip ve ölçüm (baseline)
-
-\- \[ ] KN-ByteTrack geliştirme ve karşılaştırma
-
-\- \[ ] Sonuçların rapora eklenmesi
-
+## Yol Haritası (Güz)
+- [x] Depo ve proje yapısı
+- [x] YOLOv8s modelinin VisDrone üzerinde eğitimi
+- [ ] Standart ByteTrack ile takip ve ölçüm (baseline)
+- [ ] KN-ByteTrack geliştirme ve karşılaştırma
+- [ ] Sonuçların rapora eklenmesi
 
 ## Sonuçlar
 
@@ -75,3 +49,5 @@ tespit eden (YOLOv8s) ve takip eden (ByteTrack) bir sistem.
 - Büyük nesnelerde (car, bus) başarı yüksek, küçük nesnelerde (bicycle, people) düşük.
 - `max_det` 300'den 1000'e çıkarıldığında sonuç değişmedi (0.391 → 0.392); darboğaz nesne sayısı değil, küçük nesne tespiti.
 - Eğitim grafikleri: `results/v8s_640/results.png`
+
+![Eğitim grafikleri](results/v8s_640/results.png)
